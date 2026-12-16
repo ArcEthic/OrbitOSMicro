@@ -8,15 +8,20 @@ OrbitOSMicro is an independent systems engineering project developed under [ArcE
 
 
 <p align="center">
-  <img width="720" height="400" alt="image" src="https://github.com/user-attachments/assets/abee1608-5959-400b-9923-1b918e1a4407" alt="OrbitOSMicro Kernel Shell & Hardware Diagnostics" width="100%" />
-  
+  <img src="https://github.com/user-attachments/assets/f907302b-6e86-4f52-a965-6aad74a9b2e0" alt="OrbitOSMicro Boot Banner & Interactive Shell" width="100%" />
+  <br />
+  <sub><em>Higher-half kernel boot banner and interactive VGA shell prompt</em></sub>
 </p>
 
-| | |
+| Hardware & Memory Diagnostics | Preemptive Scheduler & MicroFS |
 | :---: | :---: |
-| <img width="720" height="400" alt="image" src="https://github.com/user-attachments/assets/0e70ba9d-6ffe-4fcd-96be-1cc6d80fd32f" alt="GRUB Multiboot Menu" /> | <img width="1024" height="768" alt="image" src="https://github.com/user-attachments/assets/ccf6b8e3-2bc5-4e5c-8eec-d6650af4c2fe" alt="Scheduler, MicroFS & Ring-3 Execution" /> |
+| <img src="https://github.com/user-attachments/assets/abee1608-5959-400b-9923-1b918e1a4407" alt="Memory Info and PCI Bus Enumeration" width="100%" /> | <img src="https://github.com/user-attachments/assets/0e70ba9d-6ffe-4fcd-96be-1cc6d80fd32f" alt="Preemptive Multitasking and Disk-Backed MicroFS" width="100%" /> |
 
-<img width="720" height="400" alt="image" src="https://github.com/user-attachments/assets/f907302b-6e86-4f52-a965-6aad74a9b2e0" alt="1024x768x32 VBE GUI Compositor (Centered)" /> 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ccf6b8e3-2bc5-4e5c-8eec-d6650af4c2fe" alt="1024x768x32 VBE Linear-Framebuffer GUI Compositor" width="85%" />
+  <br />
+  <sub><em>1024×768×32 VBE linear-framebuffer compositor with alpha-blended windows and RGBA cursor</em></sub>
+</p>
 
 
 ## Repository Structure
