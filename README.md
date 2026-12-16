@@ -8,20 +8,25 @@ OrbitOSMicro is an independent systems engineering project developed under [ArcE
 
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/f907302b-6e86-4f52-a965-6aad74a9b2e0" alt="OrbitOSMicro Boot Banner & Interactive Shell" width="100%" />
+  <img src="https://github.com/user-attachments/assets/f907302b-6e86-4f52-a965-6aad74a9b2e0" alt="OrbitOSMicro Boot Banner & Interactive Shell" width="75%" />
   <br />
   <sub><em>Higher-half kernel boot banner and interactive VGA shell prompt</em></sub>
 </p>
 
-| Hardware & Memory Diagnostics | Preemptive Scheduler & MicroFS |
+| Built-in Shell Command Reference | PMM Memory, PCI Bus & VBE Display Info |
 | :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/abee1608-5959-400b-9923-1b918e1a4407" alt="Memory Info and PCI Bus Enumeration" width="100%" /> | <img src="https://github.com/user-attachments/assets/0e70ba9d-6ffe-4fcd-96be-1cc6d80fd32f" alt="Preemptive Multitasking and Disk-Backed MicroFS" width="100%" /> |
+| <img src="https://github.com/user-attachments/assets/3c9450f4-33b3-4409-ac7b-33217151b9ee" alt="Built-in Shell Command Reference" width="100%" /> | <img src="https://github.com/user-attachments/assets/a3df6083-e768-47b8-a4a4-f2d4567289bd" alt="PMM Memory, PCI Bus and VBE Display Info" width="100%" /> |
+
+| Preemptive Scheduler, MicroFS & RTC Clock | Hardware & Memory Diagnostics |
+| :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/d1bcd29b-e5ef-4202-92dc-4bae150759a0" alt="Preemptive Scheduler, MicroFS and RTC Clock" width="100%" /> | <img src="https://github.com/user-attachments/assets/7786df95-5e55-4d11-8bc7-766f8e32eea8" alt="Memory Info and PCI Bus Enumeration" width="100%" /> |
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ccf6b8e3-2bc5-4e5c-8eec-d6650af4c2fe" alt="1024x768x32 VBE Linear-Framebuffer GUI Compositor" width="85%" />
+  <img src="https://github.com/user-attachments/assets/abee1608-5959-400b-9923-1b918e1a4407" alt="1024x768x32 VBE Linear-Framebuffer GUI Compositor" width="80%" />
   <br />
   <sub><em>1024×768×32 VBE linear-framebuffer compositor with alpha-blended windows and RGBA cursor</em></sub>
 </p>
+
 
 
 ## Repository Structure
