@@ -16,7 +16,7 @@ OrbitOSMicro is an independent systems engineering project developed under [ArcE
 | :---: | :---: |
 | <img width="720" height="400" alt="image" src="https://github.com/user-attachments/assets/0e70ba9d-6ffe-4fcd-96be-1cc6d80fd32f" alt="GRUB Multiboot Menu" /> | <img width="1024" height="768" alt="image" src="https://github.com/user-attachments/assets/ccf6b8e3-2bc5-4e5c-8eec-d6650af4c2fe" alt="Scheduler, MicroFS & Ring-3 Execution" /> |
 
-<img width="720" height="400" alt="image" src="https://github.com/user-attachments/assets/f907302b-6e86-4f52-a965-6aad74a9b2e0" alt="1024x768x32 VBE GUI Compositor (Centered)" /> | <img width="1024" height="768" alt="image" src="https://github.com/user-attachments/assets/072ceced-3010-49ba-8106-3b5aecff8658" alt="Interactive Window Dragging & Cursor" /> |
+<img width="720" height="400" alt="image" src="https://github.com/user-attachments/assets/f907302b-6e86-4f52-a965-6aad74a9b2e0" alt="1024x768x32 VBE GUI Compositor (Centered)" /> 
 
 
 ## Repository Structure
