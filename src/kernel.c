@@ -2365,17 +2365,31 @@ void isr_handler(registers_t *regs)
 }
 
 /* ===================== Kernel Entry Point ===================== */
+static void orbit_print_centered(const char *str, vga_color_t fg, vga_color_t bg)
+{
+    size_t len = strlen(str);
+    if (len > 0 && str[len - 1] == '\n')
+        len--;
+    size_t pad = (VGA_WIDTH > len) ? (VGA_WIDTH - len) / 2 : 0;
+    for (size_t i = 0; i < pad; i++)
+        orbit_put_char(' ', fg, bg);
+    orbit_print(str, fg, bg);
+}
+
 static void print_boot_banner(void)
 {
     orbit_clear_screen(VGA_COLOR_BLACK);
-    orbit_print(" ___       _     _ _   ___  ____  \n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
-    orbit_print("/ _ \\ _ __| |__ (_) |_/ _ \\/ ___| \n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
-    orbit_print("| | | | '__| '_ \\| | __| | | \\___ \\ \n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
-    orbit_print("| |_| | |  | |_) | | |_| |_| |___) |\n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
-    orbit_print(" \\___/|_|  |_.__/|_|\\__|\\___/|____/ \n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
-    orbit_print("\nOrbitOSMicro - rebuilt boot chain, real paging, real disk, real scheduler.\n",
-                VGA_COLOR_WHITE, VGA_COLOR_BLACK);
-    orbit_print("Type 'help' for a command list.\n\n", VGA_COLOR_LIGHT_GREY, VGA_COLOR_BLACK);
+    orbit_print("\n\n", VGA_COLOR_WHITE, VGA_COLOR_BLACK);
+    orbit_print_centered(" ___       _     _ _   ___  ____  \n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
+    orbit_print_centered("/ _ \\ _ __| |__ (_) |_/ _ \\/ ___| \n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
+    orbit_print_centered("| | | | '__| '_ \\| | __| | | \\___ \\ \n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
+    orbit_print_centered("| |_| | |  | |_) | | |_| |_| |___) |\n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
+    orbit_print_centered(" \\___/|_|  |_.__/|_|\\__|\\___/|____/ \n", VGA_COLOR_LIGHT_CYAN, VGA_COLOR_BLACK);
+    orbit_print("\n", VGA_COLOR_WHITE, VGA_COLOR_BLACK);
+    orbit_print_centered("OrbitOSMicro - rebuilt boot chain, real paging, real disk, real scheduler.\n",
+                         VGA_COLOR_WHITE, VGA_COLOR_BLACK);
+    orbit_print_centered("Type 'help' for a command list.\n", VGA_COLOR_LIGHT_GREY, VGA_COLOR_BLACK);
+    orbit_print("\n", VGA_COLOR_WHITE, VGA_COLOR_BLACK);
 }
 
 void kernel_main(uint32_t magic, multiboot_info_t *mbi)
