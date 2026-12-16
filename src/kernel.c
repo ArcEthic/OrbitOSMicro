@@ -846,8 +846,16 @@ void launch_gui_mode(void)
     vbe_write(VBE_DISPI_INDEX_VIRT_HEIGHT, GFX_HEIGHT);
     vbe_write(VBE_DISPI_INDEX_ENABLE, VBE_DISPI_ENABLED | VBE_DISPI_LFB_ENABLED);
 
-    create_window(50, 50, 400, 300, "OrbitOSMicro Terminal", 220);
-    create_window(200, 150, 350, 250, "System Diagnostics Widget", 180);
+    int w1 = 400, h1 = 300;
+    int w2 = 350, h2 = 250;
+    int x1 = ((int)gfx_fb_width - w1) / 2 - 60;
+    int y1 = ((int)gfx_fb_height - h1) / 2 - 40;
+    int x2 = ((int)gfx_fb_width - w2) / 2 + 60;
+    int y2 = ((int)gfx_fb_height - h2) / 2 + 40;
+
+    create_window(x1, y1, w1, h1, "OrbitOSMicro Terminal", 220);
+    create_window(x2, y2, w2, h2, "System Diagnostics Widget", 180);
+
     compositor_render();
     serial_print("[GUI Window Compositor] Rendered Multi-Window Alpha-Blended Scene.\n");
     orbit_print("GUI compositor rendered to the linear framebuffer.\n", VGA_COLOR_LIGHT_GREEN, VGA_COLOR_BLACK);
