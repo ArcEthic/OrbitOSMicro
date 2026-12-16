@@ -6,6 +6,17 @@ OrbitOSMicro is an independent systems engineering project developed under [ArcE
 
 ---
 
+
+<p align="center">
+  <img src="PASTE_HERO_SCREENSHOT_URL_HERE" alt="OrbitOSMicro Kernel Shell & Hardware Diagnostics" width="100%" />
+</p>
+
+| | |
+| :---: | :---: |
+| <img src="PASTE_SHOT_2_URL_HERE" alt="GRUB Multiboot Menu" /> | <img src="PASTE_SHOT_3_URL_HERE" alt="Scheduler, MicroFS & Ring-3 Execution" /> |
+| <img src="PASTE_SHOT_4_URL_HERE" alt="1024x768x32 VBE GUI Compositor (Centered)" /> | <img src="PASTE_SHOT_5_URL_HERE" alt="Interactive Window Dragging & Cursor" /> |
+
+
 ## Repository Structure
 
 ```text
@@ -72,6 +83,17 @@ make run-kernel
 # Remove build artifacts
 make clean
 ```
+# Clone the repository
+
+```bash
+git clone [https://github.com/ArcEthic/SK-Studio-Game-Engine.git](https://github.com/ArcEthic/OrbitOSMicro.git)
+cd OrbitOSMicro
+```
+
+# Build kernel binary (build/orbitosmicro.bin) and bootable ISO (build/orbitosmicro.iso)
+make
+
+
 
 ---
 
