@@ -70,7 +70,12 @@ OrbitOSMicro is an independent systems engineering project developed under [ArcE
 * ISO & Emulation tools: `grub-mkrescue`, `xorriso`, and `qemu-system-i386`
 
 ### Build & Launch
+
 ```bash
+# Clone the repository
+git clone https://github.com/ArcEthic/OrbitOSMicro.git
+cd OrbitOSMicro
+
 # Build kernel binary (build/orbitosmicro.bin) and bootable ISO (build/orbitosmicro.iso)
 make
 
@@ -83,17 +88,6 @@ make run-kernel
 # Remove build artifacts
 make clean
 ```
-# Clone the repository
-
-```bash
-git clone [https://github.com/ArcEthic/SK-Studio-Game-Engine.git](https://github.com/ArcEthic/OrbitOSMicro.git)
-cd OrbitOSMicro
-```
-
-# Build kernel binary (build/orbitosmicro.bin) and bootable ISO (build/orbitosmicro.iso)
-make
-
-
 
 ---
 
