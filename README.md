@@ -2,16 +2,36 @@
 
 **A bare-metal 32-bit x86 operating system kernel built from first principles.**
 
-OrbitOSMicro is an independent systems engineering project developed under [ArcEthic](https://github.com). It boots via a Multiboot1-compliant higher-half trampoline (`0xC0000000`) and implements core OS primitives—including virtual memory paging, preemptive multitasking, disk-backed storage, and a linear-framebuffer GUI compositor—without external libraries or runtime dependencies.
+OrbitOSMicro is an independent systems engineering project developed under [ArcEthic](https://github.com/ArcEthic). It boots via a Multiboot1-compliant higher-half trampoline (`0xC0000000`) and implements core OS primitives—including virtual memory paging, preemptive multitasking, disk-backed storage, and a linear-framebuffer GUI compositor—without external libraries or runtime dependencies.
+
+---
+
+## Repository Structure
+
+```text
+├── boot/
+│   └── boot.asm              # Multiboot1 header, higher-half page tables, GDT/IDT/TSS flush & ISR stubs
+├── src/
+│   └── kernel.c              # PMM, paging, heap, scheduler, ATA/MicroFS, ELF/Orbit loaders, GUI & shell
+├── include/
+│   └── orbitos.h             # Kernel data structures, hardware port I/O & subsystem prototypes
+├── linker/
+│   └── linker.ld             # Higher-half linker script (1 MB physical -> 0xC0000000 virtual base)
+├── iso/
+│   └── boot/grub/grub.cfg    # GRUB Multiboot boot menu configuration
+├── originals/                # Uncompiled archival snapshot of the initial 4-file monolithic prototype
+├── Makefile                  # Build, bootable ISO, and QEMU launch targets
+└── .gitignore                # Excludes build/, *.o, *.bin, *.elf, *.iso, and disk images
+```
 
 ---
 
 ## Architecture & Core Features
 
 ### Boot & Memory Management
-* **Higher-Half Kernel (`boot.asm`, `linker.ld`):** Multiboot1 entry point that initializes early page tables, enables paging (`CR0`), unmaps the low identity region, and jumps to virtual base `0xC0000000`.
+* **Higher-Half Kernel (`boot/boot.asm`, `linker/linker.ld`):** Multiboot1 entry point that initializes early page tables, enables paging (`CR0`), unmaps the low identity region, and jumps to virtual base `0xC0000000`.
 * **Physical Memory Manager (PMM):** Bitmap-based 4 KB frame allocator tracking available RAM reported by the bootloader while protecting kernel and BIOS regions.
-* **Dynamic Virtual Paging:** On-demand 4 KB page mapping (`paging_map_page`) with support for user/supervisor privilege separation and TLB invalidation (`invlpg`).
+* **Dynamic Virtual Paging:** On-demand 4 KB page mapping (`paging_map_page`) with user/supervisor privilege separation and TLB invalidation (`invlpg`).
 * **Kernel Heap:** Spinlock-synchronized `kmalloc` / `kfree` allocator with adjacent free-block coalescing over a 1 MB dynamic heap.
 
 ### Multitasking & Privilege Levels
@@ -30,49 +50,27 @@ OrbitOSMicro is an independent systems engineering project developed under [ArcE
 
 ---
 
-## Repository Structure
-
-```text
-├── boot.asm       # Multiboot1 header, higher-half page tables, GDT/IDT/TSS flush, context switch & ISR stubs
-├── kernel.c       # PMM, paging, heap, scheduler, ATA/MicroFS, ELF/Orbit loaders, GUI compositor & shell
-├── orbitos.h      # Kernel data structures, hardware port I/O inline assembly & subsystem prototypes
-└── linker.ld      # Higher-half linker script (1 MB physical load address -> 0xC0000000 virtual base)
-```
-
----
-
-## Building & Running (QEMU)
+## Building & Running
 
 ### Prerequisites
 * `nasm` (Netwide Assembler)
-* `i686-elf-gcc` & `i686-elf-ld` (or `gcc -m32` / `ld -m elf_i386` with `-ffreestanding -fno-stack-protector -nostdlib`)
-* `qemu-system-i386`
+* `make`
+* Cross-compiler toolchain: `i686-elf-gcc` & `i686-elf-ld`
+* ISO & Emulation tools: `grub-mkrescue`, `xorriso`, and `qemu-system-i386`
 
-### Compile & Link
+### Build & Launch
 ```bash
-# Assemble the higher-half boot trampoline and ISR stubs
-nasm -f elf32 boot.asm -o boot.o
+# Build kernel binary (build/orbitosmicro.bin) and bootable ISO (build/orbitosmicro.iso)
+make
 
-# Compile the freestanding C kernel
-i686-elf-gcc -std=gnu99 -ffreestanding -O2 -Wall -Wextra -c kernel.c -o kernel.o
+# Launch OrbitOSMicro in QEMU (with persistent 16 MB MicroFS disk & serial stdio)
+make run
 
-# Link using the higher-half linker script
-i686-elf-ld -T linker.ld -nostdlib boot.o kernel.o -o orbitosmicro.bin
-```
+# Boot kernel directly in QEMU without building an ISO
+make run-kernel
 
-### Boot in QEMU
-To test disk persistence (`MicroFS`) and VBE graphics mode (`gui`), attach a raw disk image and use standard VGA:
-
-```bash
-# Create a blank 16 MB disk image for MicroFS persistence
-qemu-img create -f raw disk.img 16M
-
-# Launch OrbitOSMicro with serial logging to terminal
-qemu-system-i386 \
-  -kernel orbitosmicro.bin \
-  -drive file=disk.img,format=raw,index=0,media=disk \
-  -vga std \
-  -serial stdio
+# Remove build artifacts
+make clean
 ```
 
 ---
@@ -98,11 +96,17 @@ qemu-system-i386 \
 
 ## Current Scope & Roadmap
 
+* **Modular Kernel Refactor:** Decompose `src/kernel.c` into dedicated subsystems (`mm/`, `cpu/`, `drivers/`, `fs/`) as new hardware drivers are added.
 * **Networking & AHCI:** PCI enumeration currently detects network controllers (class `0x02`) and storage devices; full E1000 TX/RX descriptor rings, TCP/IP stack, and AHCI DMA command lists are planned for future iterations.
 * **Process Isolation:** ELF binaries currently execute in Ring 0 within the kernel address space; per-process page directories and `fork`/`exec` isolation are on the roadmap.
+
+## Source Archive (`originals/`)
+
+The `originals/` directory preserves the initial flat 4-file prototype (`boot.asm`, `kernel.c`, `orbitos.h`, `linker.ld`) prior to modularizing the project layout and build system. It is excluded from `Makefile` targets and retained strictly as a historical reference.
 
 ---
 
 <p align="center">
-  Built by <strong><a href="https://github.com">ArcEthic</a></strong>
+  Built by <strong><a href="https://github.com/ArcEthic">ArcEthic</a></strong>
 </p>
+

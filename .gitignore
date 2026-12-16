@@ -1,0 +1,11 @@
+build/
+*.o
+*.bin
+*.elf
+*.iso
+*.img
+*.map
+*.log
+*.dSYM/
+.DS_Store
+
